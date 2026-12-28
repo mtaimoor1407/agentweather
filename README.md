@@ -1,7 +1,7 @@
 # AgentWeather
 
 > **Live Dashboard:** [https://agentweather-forecast-lahore.streamlit.app/](https://agentweather-forecast-lahore.streamlit.app/)  
-> **Technical Report:** [`docs/REPORT.md`](docs/REPORT.md)  
+> **Technical Report:** [PDF (`docs/AgentWeather_Technical_Report.pdf`)](docs/AgentWeather_Technical_Report.pdf) | [Markdown (`docs/REPORT.md`)](docs/REPORT.md)  
 > **Repository:** [https://github.com/mtaimoor1407/agentweather](https://github.com/mtaimoor1407/agentweather)
 
 End-to-end serverless weather & air-quality forecasting system predicting **six core metrics 24 hours ahead** for **Lahore, Pakistan** (configurable to any city):
