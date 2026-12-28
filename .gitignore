@@ -30,6 +30,10 @@ htmlcov/
 # Local cache & generated model artifacts (use Hopsworks in production)
 data/*
 !data/.gitkeep
+!data/agentweather_forecast_ledger.parquet
+!data/agentweather_agent_calls.parquet
+!data/agentweather_agent_failures.parquet
+!data/agentweather_drift_log.parquet
 artifacts/models/*
 !artifacts/models/.gitkeep
 !artifacts/models/model_comparison.csv
