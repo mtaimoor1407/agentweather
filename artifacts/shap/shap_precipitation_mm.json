@@ -1,0 +1,53 @@
+{
+  "metric": "precipitation_mm",
+  "top_features": [
+    {
+      "feature": "humidity_pct_roll_mean_6h",
+      "mean_abs_shap": 0.04855
+    },
+    {
+      "feature": "precipitation_mm_roll_mean_6h",
+      "mean_abs_shap": 0.04681
+    },
+    {
+      "feature": "temperature_c_roll_mean_24h",
+      "mean_abs_shap": 0.0347
+    },
+    {
+      "feature": "humidity_pct",
+      "mean_abs_shap": 0.02661
+    },
+    {
+      "feature": "wind_speed_ms",
+      "mean_abs_shap": 0.02514
+    },
+    {
+      "feature": "temperature_c_roll_std_24h",
+      "mean_abs_shap": 0.01992
+    },
+    {
+      "feature": "dew_point_c",
+      "mean_abs_shap": 0.01535
+    },
+    {
+      "feature": "humidity_pct_roll_std_24h",
+      "mean_abs_shap": 0.01423
+    },
+    {
+      "feature": "co",
+      "mean_abs_shap": 0.0127
+    },
+    {
+      "feature": "aqi_roll_mean_6h",
+      "mean_abs_shap": 0.01132
+    },
+    {
+      "feature": "hour",
+      "mean_abs_shap": 0.011
+    },
+    {
+      "feature": "humidity_pct_lag_1h",
+      "mean_abs_shap": 0.01047
+    }
+  ]
+}

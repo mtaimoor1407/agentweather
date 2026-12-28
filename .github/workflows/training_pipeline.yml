@@ -1,0 +1,40 @@
+name: Daily & Drift-Triggered Training Pipeline
+
+on:
+  schedule:
+    - cron: "0 2 * * *" # Daily at 02:00 UTC
+  workflow_dispatch:
+    inputs:
+      reason:
+        description: "Trigger reason (e.g. drift alert or manual)"
+        required: false
+        default: "manual_dispatch"
+
+jobs:
+  train_and_register:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run model training, evaluation, and SHAP generation
+        env:
+          CITY_NAME: ${{ secrets.CITY_NAME || 'Lahore' }}
+          LATITUDE: ${{ secrets.LATITUDE || '31.5204' }}
+          LONGITUDE: ${{ secrets.LONGITUDE || '74.3587' }}
+          HOPSWORKS_API_KEY: ${{ secrets.HOPSWORKS_API_KEY }}
+          HOPSWORKS_PROJECT: ${{ secrets.HOPSWORKS_PROJECT }}
+        run: |
+          python -m src.pipelines.training_pipeline --reason "${{ github.event.inputs.reason || 'scheduled_daily' }}"
+          python -m src.eda.run_eda

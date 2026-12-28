@@ -1,0 +1,53 @@
+{
+  "metric": "aqi",
+  "top_features": [
+    {
+      "feature": "aqi",
+      "mean_abs_shap": 24.88603
+    },
+    {
+      "feature": "temperature_c_roll_mean_24h",
+      "mean_abs_shap": 11.18087
+    },
+    {
+      "feature": "pm2_5",
+      "mean_abs_shap": 5.96547
+    },
+    {
+      "feature": "pm10",
+      "mean_abs_shap": 3.40194
+    },
+    {
+      "feature": "humidity_pct_roll_mean_24h",
+      "mean_abs_shap": 1.81714
+    },
+    {
+      "feature": "dow_cos",
+      "mean_abs_shap": 1.63791
+    },
+    {
+      "feature": "aqi_lag_24h",
+      "mean_abs_shap": 1.45511
+    },
+    {
+      "feature": "aqi_roll_std_24h",
+      "mean_abs_shap": 1.33847
+    },
+    {
+      "feature": "pressure_hpa",
+      "mean_abs_shap": 1.1986
+    },
+    {
+      "feature": "month_sin",
+      "mean_abs_shap": 1.11139
+    },
+    {
+      "feature": "so2",
+      "mean_abs_shap": 0.96466
+    },
+    {
+      "feature": "uv_index_roll_std_24h",
+      "mean_abs_shap": 0.94388
+    }
+  ]
+}

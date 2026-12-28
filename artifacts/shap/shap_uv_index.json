@@ -1,0 +1,53 @@
+{
+  "metric": "uv_index",
+  "top_features": [
+    {
+      "feature": "uv_index",
+      "mean_abs_shap": 0.5322
+    },
+    {
+      "feature": "uv_index_lag_24h",
+      "mean_abs_shap": 0.50054
+    },
+    {
+      "feature": "hour_cos",
+      "mean_abs_shap": 0.00217
+    },
+    {
+      "feature": "uv_index_roll_mean_6h",
+      "mean_abs_shap": 0.00195
+    },
+    {
+      "feature": "hour_sin",
+      "mean_abs_shap": 0.00173
+    },
+    {
+      "feature": "uv_index_lag_1h",
+      "mean_abs_shap": 0.00157
+    },
+    {
+      "feature": "is_daytime",
+      "mean_abs_shap": 0.00138
+    },
+    {
+      "feature": "hour",
+      "mean_abs_shap": 0.00134
+    },
+    {
+      "feature": "uv_index_delta_1h",
+      "mean_abs_shap": 0.00128
+    },
+    {
+      "feature": "uv_index_lag_6h",
+      "mean_abs_shap": 0.00124
+    },
+    {
+      "feature": "uv_index_delta_3h",
+      "mean_abs_shap": 0.0012
+    },
+    {
+      "feature": "discomfort_index",
+      "mean_abs_shap": 0.0
+    }
+  ]
+}

@@ -1,0 +1,337 @@
+{
+  "city": "Lahore",
+  "row_count": 4344,
+  "start_time": "2026-07-01 00:00:00+00:00",
+  "end_time": "2026-12-28 23:00:00+00:00",
+  "imputed_fields_total": 4224,
+  "summary_stats": {
+    "aqi": {
+      "count": 4344.0,
+      "mean": 170.727,
+      "std": 44.665,
+      "min": 74.0,
+      "25%": 151.0,
+      "50%": 163.0,
+      "75%": 185.0,
+      "max": 407.0
+    },
+    "temperature_c": {
+      "count": 4344.0,
+      "mean": 25.305,
+      "std": 7.053,
+      "min": 6.4,
+      "25%": 20.0,
+      "50%": 27.1,
+      "75%": 30.6,
+      "max": 38.8
+    },
+    "precipitation_mm": {
+      "count": 4344.0,
+      "mean": 0.118,
+      "std": 0.721,
+      "min": 0.0,
+      "25%": 0.0,
+      "50%": 0.0,
+      "75%": 0.0,
+      "max": 14.5
+    },
+    "humidity_pct": {
+      "count": 4344.0,
+      "mean": 72.106,
+      "std": 15.419,
+      "min": 31.0,
+      "25%": 60.0,
+      "50%": 74.0,
+      "75%": 85.0,
+      "max": 100.0
+    },
+    "uv_index": {
+      "count": 4344.0,
+      "mean": 0.838,
+      "std": 1.267,
+      "min": 0.0,
+      "25%": 0.0,
+      "50%": 0.0,
+      "75%": 1.15,
+      "max": 3.6
+    },
+    "wind_speed_ms": {
+      "count": 4344.0,
+      "mean": 1.398,
+      "std": 0.779,
+      "min": 0.0,
+      "25%": 0.87,
+      "50%": 1.3,
+      "75%": 1.8,
+      "max": 7.49
+    }
+  },
+  "correlation_matrix": {
+    "aqi": {
+      "aqi": 1.0,
+      "temperature_c": -0.344,
+      "precipitation_mm": -0.07,
+      "humidity_pct": -0.028,
+      "uv_index": -0.045,
+      "wind_speed_ms": -0.213
+    },
+    "temperature_c": {
+      "aqi": -0.344,
+      "temperature_c": 1.0,
+      "precipitation_mm": 0.004,
+      "humidity_pct": -0.479,
+      "uv_index": 0.304,
+      "wind_speed_ms": 0.183
+    },
+    "precipitation_mm": {
+      "aqi": -0.07,
+      "temperature_c": 0.004,
+      "precipitation_mm": 1.0,
+      "humidity_pct": 0.18,
+      "uv_index": -0.007,
+      "wind_speed_ms": 0.2
+    },
+    "humidity_pct": {
+      "aqi": -0.028,
+      "temperature_c": -0.479,
+      "precipitation_mm": 0.18,
+      "humidity_pct": 1.0,
+      "uv_index": -0.608,
+      "wind_speed_ms": 0.075
+    },
+    "uv_index": {
+      "aqi": -0.045,
+      "temperature_c": 0.304,
+      "precipitation_mm": -0.007,
+      "humidity_pct": -0.608,
+      "uv_index": 1.0,
+      "wind_speed_ms": 0.008
+    },
+    "wind_speed_ms": {
+      "aqi": -0.213,
+      "temperature_c": 0.183,
+      "precipitation_mm": 0.2,
+      "humidity_pct": 0.075,
+      "uv_index": 0.008,
+      "wind_speed_ms": 1.0
+    }
+  },
+  "diurnal_profile": [
+    {
+      "hour": 0,
+      "aqi": 166.906,
+      "temperature_c": 22.119,
+      "precipitation_mm": 0.314,
+      "humidity_pct": 85.757,
+      "uv_index": 0.0,
+      "wind_speed_ms": 1.488
+    },
+    {
+      "hour": 1,
+      "aqi": 166.851,
+      "temperature_c": 21.571,
+      "precipitation_mm": 0.186,
+      "humidity_pct": 87.414,
+      "uv_index": 0.0,
+      "wind_speed_ms": 1.425
+    },
+    {
+      "hour": 2,
+      "aqi": 166.878,
+      "temperature_c": 21.946,
+      "precipitation_mm": 0.219,
+      "humidity_pct": 86.127,
+      "uv_index": 0.0,
+      "wind_speed_ms": 1.395
+    },
+    {
+      "hour": 3,
+      "aqi": 166.812,
+      "temperature_c": 23.248,
+      "precipitation_mm": 0.173,
+      "humidity_pct": 81.155,
+      "uv_index": 0.199,
+      "wind_speed_ms": 1.471
+    },
+    {
+      "hour": 4,
+      "aqi": 166.702,
+      "temperature_c": 25.011,
+      "precipitation_mm": 0.245,
+      "humidity_pct": 74.055,
+      "uv_index": 0.999,
+      "wind_speed_ms": 1.309
+    },
+    {
+      "hour": 5,
+      "aqi": 166.652,
+      "temperature_c": 26.725,
+      "precipitation_mm": 0.137,
+      "humidity_pct": 66.53,
+      "uv_index": 2.094,
+      "wind_speed_ms": 1.302
+    },
+    {
+      "hour": 6,
+      "aqi": 166.619,
+      "temperature_c": 28.037,
+      "precipitation_mm": 0.105,
+      "humidity_pct": 59.939,
+      "uv_index": 3.044,
+      "wind_speed_ms": 1.384
+    },
+    {
+      "hour": 7,
+      "aqi": 166.547,
+      "temperature_c": 28.802,
+      "precipitation_mm": 0.176,
+      "humidity_pct": 56.834,
+      "uv_index": 3.488,
+      "wind_speed_ms": 1.377
+    },
+    {
+      "hour": 8,
+      "aqi": 166.464,
+      "temperature_c": 29.376,
+      "precipitation_mm": 0.048,
+      "humidity_pct": 54.227,
+      "uv_index": 3.594,
+      "wind_speed_ms": 1.42
+    },
+    {
+      "hour": 9,
+      "aqi": 167.099,
+      "temperature_c": 29.582,
+      "precipitation_mm": 0.062,
+      "humidity_pct": 52.961,
+      "uv_index": 3.086,
+      "wind_speed_ms": 1.506
+    },
+    {
+      "hour": 10,
+      "aqi": 170.657,
+      "temperature_c": 29.477,
+      "precipitation_mm": 0.105,
+      "humidity_pct": 53.05,
+      "uv_index": 2.148,
+      "wind_speed_ms": 1.502
+    },
+    {
+      "hour": 11,
+      "aqi": 177.122,
+      "temperature_c": 28.959,
+      "precipitation_mm": 0.128,
+      "humidity_pct": 56.768,
+      "uv_index": 1.149,
+      "wind_speed_ms": 1.37
+    },
+    {
+      "hour": 12,
+      "aqi": 184.072,
+      "temperature_c": 28.284,
+      "precipitation_mm": 0.097,
+      "humidity_pct": 59.751,
+      "uv_index": 0.299,
+      "wind_speed_ms": 1.45
+    },
+    {
+      "hour": 13,
+      "aqi": 187.381,
+      "temperature_c": 27.089,
+      "precipitation_mm": 0.032,
+      "humidity_pct": 64.558,
+      "uv_index": 0.0,
+      "wind_speed_ms": 1.357
+    },
+    {
+      "hour": 14,
+      "aqi": 186.144,
+      "temperature_c": 26.12,
+      "precipitation_mm": 0.029,
+      "humidity_pct": 68.983,
+      "uv_index": 0.0,
+      "wind_speed_ms": 1.362
+    },
+    {
+      "hour": 15,
+      "aqi": 180.713,
+      "temperature_c": 25.386,
+      "precipitation_mm": 0.044,
+      "humidity_pct": 72.055,
+      "uv_index": 0.0,
+      "wind_speed_ms": 1.349
+    },
+    {
+      "hour": 16,
+      "aqi": 173.033,
+      "temperature_c": 24.697,
+      "precipitation_mm": 0.039,
+      "humidity_pct": 74.812,
+      "uv_index": 0.0,
+      "wind_speed_ms": 1.348
+    },
+    {
+      "hour": 17,
+      "aqi": 168.381,
+      "temperature_c": 24.099,
+      "precipitation_mm": 0.021,
+      "humidity_pct": 77.243,
+      "uv_index": 0.0,
+      "wind_speed_ms": 1.353
+    },
+    {
+      "hour": 18,
+      "aqi": 167.188,
+      "temperature_c": 24.259,
+      "precipitation_mm": 0.008,
+      "humidity_pct": 78.387,
+      "uv_index": 0.0,
+      "wind_speed_ms": 1.388
+    },
+    {
+      "hour": 19,
+      "aqi": 166.79,
+      "temperature_c": 23.462,
+      "precipitation_mm": 0.02,
+      "humidity_pct": 80.762,
+      "uv_index": 0.0,
+      "wind_speed_ms": 1.351
+    },
+    {
+      "hour": 20,
+      "aqi": 167.017,
+      "temperature_c": 22.908,
+      "precipitation_mm": 0.066,
+      "humidity_pct": 82.608,
+      "uv_index": 0.0,
+      "wind_speed_ms": 1.432
+    },
+    {
+      "hour": 21,
+      "aqi": 167.122,
+      "temperature_c": 22.452,
+      "precipitation_mm": 0.182,
+      "humidity_pct": 84.265,
+      "uv_index": 0.0,
+      "wind_speed_ms": 1.382
+    },
+    {
+      "hour": 22,
+      "aqi": 167.193,
+      "temperature_c": 22.046,
+      "precipitation_mm": 0.146,
+      "humidity_pct": 85.552,
+      "uv_index": 0.0,
+      "wind_speed_ms": 1.423
+    },
+    {
+      "hour": 23,
+      "aqi": 167.11,
+      "temperature_c": 21.665,
+      "precipitation_mm": 0.243,
+      "humidity_pct": 86.746,
+      "uv_index": 0.0,
+      "wind_speed_ms": 1.419
+    }
+  ]
+}
