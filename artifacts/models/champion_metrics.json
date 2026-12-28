@@ -1,0 +1,50 @@
+{
+  "aqi": {
+    "model_name": "ridge",
+    "rmse": 38.339,
+    "mae": 27.6796,
+    "r2": 0.5832,
+    "promoted_at": "2026-12-28T10:24:18.822154+00:00",
+    "reason": "manual_run"
+  },
+  "temperature_c": {
+    "model_name": "naive_24h",
+    "rmse": 1.3578,
+    "mae": 0.9742,
+    "r2": 0.8652,
+    "promoted_at": "2026-12-28T10:24:35.424424+00:00",
+    "reason": "manual_run"
+  },
+  "precipitation_mm": {
+    "model_name": "lstm_pytorch",
+    "rmse": 0.4055,
+    "mae": 0.0724,
+    "r2": -0.0226,
+    "promoted_at": "2026-12-28T10:24:50.377703+00:00",
+    "reason": "manual_run"
+  },
+  "humidity_pct": {
+    "model_name": "naive_24h",
+    "rmse": 7.9995,
+    "mae": 5.5359,
+    "r2": 0.6731,
+    "promoted_at": "2026-12-28T10:25:08.160917+00:00",
+    "reason": "manual_run"
+  },
+  "uv_index": {
+    "model_name": "random_forest",
+    "rmse": 0.1224,
+    "mae": 0.0175,
+    "r2": 0.9905,
+    "promoted_at": "2026-12-28T10:25:19.319739+00:00",
+    "reason": "manual_run"
+  },
+  "wind_speed_ms": {
+    "model_name": "ridge",
+    "rmse": 0.6207,
+    "mae": 0.5094,
+    "r2": -0.0788,
+    "promoted_at": "2026-12-28T10:25:38.236364+00:00",
+    "reason": "manual_run"
+  }
+}

@@ -23,9 +23,19 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
+import os
+
 ROOT_DIR = Path(__file__).resolve().parent.parent
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
+
+# Bridge Streamlit Cloud secrets into os.environ before importing src.config
+try:
+    for _k, _v in st.secrets.items():
+        if isinstance(_v, (str, int, float, bool)) and _k not in os.environ:
+            os.environ[_k] = str(_v)
+except Exception:
+    pass
 
 from src.config import (
     ARTIFACTS_DIR,

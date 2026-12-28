@@ -32,6 +32,8 @@ data/*
 !data/.gitkeep
 artifacts/models/*
 !artifacts/models/.gitkeep
+!artifacts/models/model_comparison.csv
+!artifacts/models/champion_metrics.json
 *.pkl
 *.joblib
 *.pt
