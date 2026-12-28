@@ -61,7 +61,35 @@ All four agents execute inside **one compiled LangGraph `StateGraph`** (`src/age
 - **Dry-period single-class rain target**: Handled via `SafeClassifierWrapper` so `predict_proba` never crashes when a training slice has zero rain events.
 - **LLM reliability & Groq model deprecation**: On August 16, 2026, Groq retired `llama-3.1-8b-instant` for free/developer-tier accounts, causing live 404 `model_not_found` errors in initial testing. Our `LoggedLLMClient` caught both failures, logged them cleanly in the Agent Failure Log, and served deterministic fallback alerts/reports without breaking the pipeline. Migrated the default model to `openai/gpt-oss-20b` (Groq's recommended free-tier replacement).
 
-## 8. CI/CD Automation & Dashboard Results
-- **Hourly pipeline** (`.github/workflows/hourly_pipeline.yml`): Runs on cron `0 * * * *` to ingest, fuse, store features, and execute the LangGraph workflow.
-- **Training pipeline** (`.github/workflows/training_pipeline.yml`): Runs daily (`0 2 * * *`) and on `workflow_dispatch` when triggered by the Drift Agent.
-- *Post-deployment note*: Populate exact RMSE/MAE/R² tables from `artifacts/models/model_comparison.csv` and live screenshot observations after running your first full 180-day backfill and training run with live Hopsworks & Groq credentials.
+## 8. Empirical Results, Agent Performance & CI/CD
+- **Hourly pipeline** (`.github/workflows/hourly_pipeline.yml`): Scheduled every hour (`0 * * * *`) to ingest live OpenWeather + AQICN + Open-Meteo data, fuse features, and execute the 4-node LangGraph workflow.
+- **Training pipeline** (`.github/workflows/training_pipeline.yml`): Scheduled daily (`0 2 * * *`) and on `workflow_dispatch` when drift crosses threshold.
+- **Dataset**: 4,344 hourly aligned records for **Lahore, Pakistan** (180-day backfill ending `2026-12-28`), chronological 80/20 train/validation split.
+
+### Champion Model per Metric (Selected on Validation RMSE)
+| Metric | Champion Model | RMSE | MAE | R² | Baseline (`naive_24h`) RMSE |
+|---|---|---:|---:|---:|---:|
+| **AQI (US EPA)** | `ridge` | **38.3390** | 27.6796 | 0.5832 | 54.3104 |
+| **Temperature (°C)** | `naive_24h` | **1.3578** | 0.9742 | 0.8652 | 1.3578 |
+| **Precipitation (mm/h)** | `lstm_pytorch` | **0.4055** | 0.0724 | -0.0226 | 0.5591 |
+| **Humidity (%)** | `naive_24h` | **7.9995** | 5.5359 | 0.6731 | 7.9995 |
+| **UV Index** | `random_forest` | **0.1224** | 0.0175 | 0.9905 | 0.1506 |
+| **Wind Speed (m/s)** | `ridge` | **0.6207** | 0.5094 | -0.0788 | 0.7125 |
+
+*(Full 30-row benchmark across Naive 24h, SARIMAX, Ridge, Random Forest, and PyTorch LSTM is stored in `artifacts/models/model_comparison.csv`.)*
+
+**Key analytical insight**: ML/DL models beat the 24h persistence baseline on **4 of 6 metrics** (AQI, precipitation, UV Index, wind speed). On temperature and humidity, `naive_24h` currently edges out learned models because the 180-day window spans **summer (July) into winter (December)**—a strong seasonal level shift where tree/linear models struggle to extrapolate without a full 365-day seasonal cycle or differenced residual targets.
+
+### Agent Layer & LLM Call Audit
+| Agent | Model | Latency (ms) | Status | Notes |
+|---|---|---:|---|---|
+| `alert_agent` | `llama-3.1-8b-instant` | 396.40 | `failed_fallback` | Groq 404 deprecation caught; template fallback served |
+| `weather_report_agent` | `llama-3.1-8b-instant` | 177.95 | `failed_fallback` | Groq 404 deprecation caught; template fallback served |
+| `alert_agent` | `openai/gpt-oss-20b` | 1,014.88 | `success` | Live structured JSON alert generated |
+| `weather_report_agent` | `openai/gpt-oss-20b` | 882.01 | `success` | Live news-style 24h briefing generated |
+
+### Drift Detection Summary (`data_drift` PSI, threshold = 0.25)
+Comparing the newest 48 hours (late December winter in Lahore) against the earlier July–December reference window flagged genuine seasonal distribution shift:
+- **Triggered retrain**: `aqi` (PSI `7.0365`), `temperature_c` (PSI `7.0429`), `humidity_pct` (PSI `1.6535`), `wind_speed_ms` (PSI `1.4954`).
+- **Within bounds**: `precipitation_mm` (PSI `0.2010`), `uv_index` (PSI `0.0310`).
+- **Model drift note**: `model_drift` (realized MAE vs validation MAE) begins populating automatically once 24+ hours of logged forecasts overlap with newly ingested ground-truth observations.
